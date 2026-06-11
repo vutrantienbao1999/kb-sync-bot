@@ -20,6 +20,8 @@ Required env vars (see `.env.sample`):
 |---|---|
 | `OPENAI_API_KEY` | OpenAI API key |
 | `ZENDESK_SUBDOMAIN` | e.g. `support.optisigns.com` |
+| `ZENDESK_EMAIL` | Zendesk agent email (for API auth) |
+| `ZENDESK_API_TOKEN` | Zendesk API token |
 | `VECTOR_STORE_ID` | OpenAI Vector Store ID (created on first run if blank) |
 | `ASSISTANT_ID` | OpenAI Assistant ID (created on first run if blank) |
 | `SPACES_BUCKET` | DigitalOcean Spaces bucket name |
@@ -49,6 +51,46 @@ docker run -e OPENAI_API_KEY=... -e ZENDESK_SUBDOMAIN=... ... kb-sync-bot
 ```
 
 Container runs once, prints summary, exits 0.
+
+---
+
+## Local-first testing (zero cost)
+
+Run the full pipeline locally against a Chroma vector DB and a 9router OpenAI-compatible proxy — no Zendesk credentials required.
+
+**Prerequisites:** 9router running at `http://localhost:20128/v1` with model `cx/gpt-5.4-mini` available.
+
+### Quick start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Run unit tests (zero env vars needed)
+pytest -v
+
+# 3. Run the sync pipeline locally
+PROVIDER=local ARTICLE_SOURCE=fixture STORAGE_BACKEND=local \
+OPENAI_BASE_URL=http://localhost:20128/v1 OPENAI_API_KEY=sk-local \
+CHAT_MODEL=cx/gpt-5.4-mini CHROMA_PATH=data/chroma python main.py
+# Output: added=5 updated=0 skipped=0 deleted=0
+
+# 4. Ask a question with citation
+PROVIDER=local OPENAI_BASE_URL=http://localhost:20128/v1 OPENAI_API_KEY=sk-local \
+CHAT_MODEL=cx/gpt-5.4-mini CHROMA_PATH=data/chroma python -m src.ask "How do I add a YouTube video?"
+```
+
+### Backend selection
+
+| Variable | Local (default) | Production |
+|---|---|---|
+| `PROVIDER` | `local` | `openai` |
+| `ARTICLE_SOURCE` | `fixture` | `zendesk` |
+| `STORAGE_BACKEND` | `local` | `spaces` |
+| `OPENAI_BASE_URL` | `http://localhost:20128/v1` | _(empty — real OpenAI)_ |
+| `CHAT_MODEL` | `cx/gpt-5.4-mini` | `gpt-4o` |
+
+**Swap to production = env-var change only, no code change.**
 
 ---
 

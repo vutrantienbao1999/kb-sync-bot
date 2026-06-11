@@ -1,0 +1,15 @@
+services:
+  kb-sync:
+    build: .
+    environment:
+      PROVIDER: local
+      ARTICLE_SOURCE: fixture
+      STORAGE_BACKEND: local
+      OPENAI_BASE_URL: http://host.docker.internal:20128/v1
+      OPENAI_API_KEY: sk-local
+      EMBED_MODEL: text-embedding-3-small
+      CHAT_MODEL: cx/gpt-5.4-mini
+      CHROMA_PATH: /app/data/chroma
+    volumes:
+      - ./data:/app/data
+      - ./tests:/app/tests

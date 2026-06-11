@@ -18,9 +18,13 @@ STORAGE_BACKEND = os.environ.get("STORAGE_BACKEND", "local")
 
 # OpenAI / proxy
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
-OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "http://localhost:8080/v1")
+OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "http://localhost:20128/v1")
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "text-embedding-3-small")
-CHAT_MODEL = os.environ.get("CHAT_MODEL", "gpt-4o")
+CHAT_MODEL = os.environ.get("CHAT_MODEL", "cx/gpt-5.4-mini")
+
+# Embedding-specific overrides (fall back to OPENAI_* if blank)
+EMBED_BASE_URL = os.environ.get("EMBED_BASE_URL", "")
+EMBED_API_KEY = os.environ.get("EMBED_API_KEY", "")
 
 # Chroma / retrieval
 CHROMA_PATH = os.environ.get("CHROMA_PATH", "data/chroma")

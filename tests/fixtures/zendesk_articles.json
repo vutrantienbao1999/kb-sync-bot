@@ -1,0 +1,39 @@
+{
+  "articles": [
+    {
+      "id": 101,
+      "slug": "101-add-youtube-video",
+      "html_url": "https://support.optisigns.com/hc/en-us/articles/101-add-youtube-video",
+      "edited_at": "2024-01-15T10:00:00Z",
+      "body": "<h1>How to Add a YouTube Video</h1><p>You can add a YouTube video to your digital signage playlist by clicking <strong>Add Content</strong>, selecting <em>YouTube</em>, and pasting the video URL. The video will start playing on your screen immediately.</p><p>Supported formats include standard YouTube watch URLs and short youtu.be links.</p>"
+    },
+    {
+      "id": 102,
+      "slug": "102-schedule-content",
+      "html_url": "https://support.optisigns.com/hc/en-us/articles/102-schedule-content",
+      "edited_at": "2024-01-16T11:00:00Z",
+      "body": "<h1>How to Schedule Content</h1><p>OptiSigns lets you schedule content to play at specific times and dates. Go to <strong>Schedules</strong> in the left menu, click <strong>Create Schedule</strong>, then assign your playlist and set start and end times.</p><p>You can create recurring schedules for daily, weekly, or monthly content rotation.</p>"
+    },
+    {
+      "id": 103,
+      "slug": "103-billing-overview",
+      "html_url": "https://support.optisigns.com/hc/en-us/articles/103-billing-overview",
+      "edited_at": "2024-01-17T09:00:00Z",
+      "body": "<h1>Billing Overview</h1><p>Your OptiSigns subscription is billed monthly or annually. You can view your current plan, invoices, and payment methods under <strong>Account &gt; Billing</strong>. Upgrades take effect immediately; downgrades apply at the next billing cycle.</p><p>Contact <a href='mailto:billing@optisigns.com'>billing@optisigns.com</a> for invoice requests.</p>"
+    },
+    {
+      "id": 104,
+      "slug": "104-pair-screen",
+      "html_url": "https://support.optisigns.com/hc/en-us/articles/104-pair-screen",
+      "edited_at": "2024-01-18T14:00:00Z",
+      "body": "<h1>How to Pair a Screen</h1><p>To pair a new screen, install the OptiSigns app on your device (Fire TV, Roku, Android TV, Chrome OS, or Windows). Open the app to see a 6-digit pairing code. In your OptiSigns dashboard, click <strong>Add Screen</strong> and enter the code.</p><p>Once paired, assign a playlist to start displaying content within seconds.</p>"
+    },
+    {
+      "id": 105,
+      "slug": "105-create-playlist",
+      "html_url": "https://support.optisigns.com/hc/en-us/articles/105-create-playlist",
+      "edited_at": "2024-01-19T15:00:00Z",
+      "body": "<h1>How to Create a Playlist</h1><p>Playlists let you group multiple content items and control playback order and duration. Click <strong>Playlists</strong> in the left menu, then <strong>Create Playlist</strong>. Drag and drop content items to reorder them. Set the display duration for each item in seconds.</p><p>Playlists can be assigned to one or more screens and updated at any time.</p>"
+    }
+  ]
+}

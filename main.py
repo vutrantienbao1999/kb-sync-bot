@@ -1,5 +1,8 @@
 import sys
 
+from dotenv import load_dotenv
+load_dotenv()
+
 from src.pipeline import run
 
 if __name__ == "__main__":

@@ -45,9 +45,9 @@ def test_new_provider_vars_have_defaults(monkeypatch):
     assert cfg.PROVIDER == "local"
     assert cfg.ARTICLE_SOURCE == "fixture"
     assert cfg.STORAGE_BACKEND == "local"
-    assert cfg.OPENAI_BASE_URL == "http://localhost:8080/v1"
+    assert cfg.OPENAI_BASE_URL == "http://localhost:20128/v1"
     assert cfg.EMBED_MODEL == "text-embedding-3-small"
-    assert cfg.CHAT_MODEL == "gpt-4o"
+    assert cfg.CHAT_MODEL == "cx/gpt-5.4-mini"
     assert cfg.CHROMA_PATH == "data/chroma"
 
 
@@ -59,3 +59,19 @@ def test_retrieval_and_chunk_vars(monkeypatch):
     assert cfg.RETRIEVAL_TOP_K == 5
     assert cfg.CHUNK_MAX_CHARS == 1200
     assert cfg.CHUNK_OVERLAP_CHARS == 200
+
+
+def test_embed_override_vars_default_to_empty(monkeypatch):
+    monkeypatch.delenv("EMBED_BASE_URL", raising=False)
+    monkeypatch.delenv("EMBED_API_KEY", raising=False)
+    cfg = _reimport_config()
+    assert cfg.EMBED_BASE_URL == ""
+    assert cfg.EMBED_API_KEY == ""
+
+
+def test_embed_override_vars_configurable(monkeypatch):
+    monkeypatch.setenv("EMBED_BASE_URL", "http://localhost:11435/v1")
+    monkeypatch.setenv("EMBED_API_KEY", "sk-local-embed")
+    cfg = _reimport_config()
+    assert cfg.EMBED_BASE_URL == "http://localhost:11435/v1"
+    assert cfg.EMBED_API_KEY == "sk-local-embed"
